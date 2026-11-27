@@ -17,14 +17,26 @@ button{background:black;color:#FFD500;padding:16px;width:95%;border:none;border-
 <h1>🚕 App-taxi-Luanda</h1>
 <p>Sem login. Pede já o teu táxi!</p>
 <p>De onde?</p>
-<select id="de"><option>Futungo</option><option>Benfica</option><option>Mutamba</option><option>Viana</option><option>Kilamba</option></select>
+<select id="de" onchange="mudaPreco()"><option>Futungo</option><option>Benfica</option><option>Mutamba</option><option>Viana</option><option>Kilamba</option></select>
 <p>Para onde?</p>
-<select id="para"><option>Mutamba</option><option>Futungo</option><option>Benfica</option><option>Viana</option><option>Aeroporto</option></select>
+<select id="para" onchange="mudaPreco()"><option>Mutamba</option><option>Futungo</option><option>Benfica</option><option>Viana</option><option>Aeroporto</option><option>Kilamba</option></select>
 <div class="preco" id="preco">Preço: 2.500 Kz</div>
 <button onclick="pedir()">PEDIR TÁXI AGORA</button>
 <p id="msg"></p>
 </div>
 <script>
+function mudaPreco(){
+var de=document.getElementById('de').value;
+var para=document.getElementById('para').value;
+var preco="2.500 Kz";
+if(de==para){preco="1.500 Kz"}
+else if((de=="Futungo"&&para=="Mutamba")||(de=="Mutamba"&&para=="Futungo")){preco="2.500 Kz"}
+else if((de=="Futungo"&&para=="Benfica")||(de=="Benfica"&&para=="Futungo")){preco="2.000 Kz"}
+else if(para=="Viana"||para=="Kilamba"){preco="5.000 Kz"}
+else if(para=="Aeroporto"){preco="4.000 Kz"}
+else {preco="3.500 Kz"}
+document.getElementById('preco').innerHTML="Preço: "+preco;
+}
 function pedir(){document.getElementById('msg').innerHTML="✅ Motorista a caminho! Chega em 5 min."}
 </script>
 </body>
