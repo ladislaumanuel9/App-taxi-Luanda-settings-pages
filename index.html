@@ -1,21 +1,31 @@
+<!DOCTYPE html>
 <html>
 <head>
-<title>App-taxi-Luanda - Login</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App-taxi-Luanda</title>
 <style>
-body { font-family: Arial; background: #FFD500; text-align: center; padding: 50px; }
-.box { background: white; padding: 30px; border-radius: 15px; max-width: 350px; margin: auto; }
-input { width: 90%; padding: 12px; margin: 10px; border-radius: 8px; border: 1px solid #ccc; }
-button { background: black; color: #FFD500; padding: 12px; width: 95%; border-radius: 8px; font-size: 16px; font-weight: bold; }
+body{font-family:Arial;background:#FFD500;text-align:center;padding:20px;margin:0}
+.box{background:white;padding:25px;border-radius:20px;max-width:400px;margin:auto}
+input,select{width:90%;padding:14px;margin:8px;border-radius:10px;border:1px solid #ccc;font-size:16px}
+button{background:black;color:#FFD500;padding:16px;width:95%;border:none;border-radius:12px;font-size:18px;font-weight:bold}
+.preco{font-size:28px;font-weight:bold;margin:15px}
 </style>
 </head>
 <body>
 <div class="box">
-<h1>App-taxi-Luanda</h1>
-<p>Bem-vindo! Faz login para pedir o teu taxi.</p>
-<input type="text" placeholder="Teu numero de telefone">
-<input type="password" placeholder="Tua palavra-passe">
-<button>ENTRAR</button>
-<p>Nao tens conta? <b>Criar conta</b></p>
+<h1>🚕 App-taxi-Luanda</h1>
+<p>Sem login. Pede já o teu táxi!</p>
+<p>De onde?</p>
+<select id="de"><option>Futungo</option><option>Benfica</option><option>Mutamba</option><option>Viana</option><option>Kilamba</option></select>
+<p>Para onde?</p>
+<select id="para"><option>Mutamba</option><option>Futungo</option><option>Benfica</option><option>Viana</option><option>Aeroporto</option></select>
+<div class="preco" id="preco">Preço: 2.500 Kz</div>
+<button onclick="pedir()">PEDIR TÁXI AGORA</button>
+<p id="msg"></p>
 </div>
+<script>
+function pedir(){document.getElementById('msg').innerHTML="✅ Motorista a caminho! Chega em 5 min."}
+</script>
 </body>
 </html>
