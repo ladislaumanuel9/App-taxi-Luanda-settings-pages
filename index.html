@@ -1,3 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App-taxi-Luanda</title>
+<style>
+body{font-family:Arial;background:#FFD500;text-align:center;padding:20px;margin:0}
+.box{background:white;padding:25px;border-radius:20px;max-width:400px;margin:auto}
+input,select{width:90%;padding:14px;margin:8px;border-radius:10px;border:1px solid #ccc;font-size:16px}
+button{background:black;color:#FFD500;padding:16px;width:95%;border:none;border-radius:12px;font-size:18px;font-weight:bold}
+.preco{font-size:28px;font-weight:bold;margin:15px;color:green}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>🚕 App-taxi-Luanda</h1>
+<p>Sem login. Pede já o teu táxi!</p>
+<p>De onde?</p>
+<select id="de" onchange="mudaPreco()"><option>Futungo</option><option>Benfica</option><option>Mutamba</option><option>Viana</option><option>Kilamba</option><option>Aeroporto</option></select>
+<p>Para onde?</p>
+<select id="para" onchange="mudaPreco()"><option>Mutamba</option><option>Futungo</option><option>Benfica</option><option>Viana</option><option>Aeroporto</option><option>Kilamba</option></select>
+<div class="preco" id="preco">Preço: 2.500 Kz</div>
 <button onclick="pedir()">PEDIR TÁXI AGORA</button>
 <p id="msg"></p>
 </div>
@@ -5,17 +28,28 @@
 function mudaPreco(){
 var de=document.getElementById('de').value;
 var para=document.getElementById('para').value;
-var preco="2.500 Kz";
-if(de==para){preco="1.500 Kz"}
-else if((de=="Futungo"&&para=="Mutamba")||(de=="Mutamba"&&para=="Futungo")){preco="2.500 Kz"}
-else if((de=="Futungo"&&para=="Benfica")||(de=="Benfica"&&para=="Futungo")){preco="2.000 Kz"}
-else if(para=="Viana"||para=="Kilamba"){preco="5.000 Kz"}
-else if(para=="Aeroporto"){preco="4.000 Kz"}
-else {preco="3.500 Kz"}
+var tabela={
+"Futungo-Benfica":"2.000 Kz","Benfica-Futungo":"2.000 Kz",
+"Futungo-Mutamba":"2.500 Kz","Mutamba-Futungo":"2.500 Kz",
+"Futungo-Viana":"5.000 Kz","Viana-Futungo":"5.000 Kz",
+"Futungo-Kilamba":"4.500 Kz","Kilamba-Futungo":"4.500 Kz",
+"Futungo-Aeroporto":"4.000 Kz","Aeroporto-Futungo":"4.000 Kz",
+"Benfica-Mutamba":"3.500 Kz","Mutamba-Benfica":"3.500 Kz",
+"Benfica-Viana":"6.000 Kz","Viana-Benfica":"6.000 Kz",
+"Benfica-Kilamba":"3.000 Kz","Kilamba-Benfica":"3.000 Kz",
+"Benfica-Aeroporto":"4.500 Kz","Aeroporto-Benfica":"4.500 Kz",
+"Mutamba-Viana":"5.500 Kz","Viana-Mutamba":"5.500 Kz",
+"Mutamba-Kilamba":"5.000 Kz","Kilamba-Mutamba":"5.000 Kz",
+"Mutamba-Aeroporto":"3.000 Kz","Aeroporto-Mutamba":"3.000 Kz",
+"Viana-Kilamba":"6.500 Kz","Kilamba-Viana":"6.500 Kz",
+"Viana-Aeroporto":"6.000 Kz","Aeroporto-Viana":"6.000 Kz",
+"Kilamba-Aeroporto":"5.500 Kz","Aeroporto-Kilamba":"5.500 Kz"
+};
+var chave=de+"-"+para;
+var preco=tabela[chave]||"1.500 Kz";
 document.getElementById('preco').innerHTML="Preço: "+preco;
 }
 function pedir(){document.getElementById('msg').innerHTML="✅ Motorista a caminho! Chega em 5 min."}
 </script>
 </body>
 </html>
-
