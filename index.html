@@ -1,26 +1,3 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>App-taxi-Luanda</title>
-<style>
-body{font-family:Arial;background:#FFD500;text-align:center;padding:20px;margin:0}
-.box{background:white;padding:25px;border-radius:20px;max-width:400px;margin:auto}
-input,select{width:90%;padding:14px;margin:8px;border-radius:10px;border:1px solid #ccc;font-size:16px}
-button{background:black;color:#FFD500;padding:16px;width:95%;border:none;border-radius:12px;font-size:18px;font-weight:bold}
-.preco{font-size:28px;font-weight:bold;margin:15px}
-</style>
-</head>
-<body>
-<div class="box">
-<h1>🚕 App-taxi-Luanda</h1>
-<p>Sem login. Pede já o teu táxi!</p>
-<p>De onde?</p>
-<select id="de" onchange="mudaPreco()"><option>Futungo</option><option>Benfica</option><option>Mutamba</option><option>Viana</option><option>Kilamba</option></select>
-<p>Para onde?</p>
-<select id="para" onchange="mudaPreco()"><option>Mutamba</option><option>Futungo</option><option>Benfica</option><option>Viana</option><option>Aeroporto</option><option>Kilamba</option></select>
-<div class="preco" id="preco">Preço: 2.500 Kz</div>
 <button onclick="pedir()">PEDIR TÁXI AGORA</button>
 <p id="msg"></p>
 </div>
@@ -41,3 +18,4 @@ function pedir(){document.getElementById('msg').innerHTML="✅ Motorista a camin
 </script>
 </body>
 </html>
+
