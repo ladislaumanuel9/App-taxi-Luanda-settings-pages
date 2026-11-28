@@ -20,7 +20,7 @@ button{background:black;color:#FFD500;padding:16px;width:95%;border:none;border-
 <select id="de" onchange="mudaPreco()"><option>Futungo</option><option>Benfica</option><option>Mutamba</option><option>Viana</option><option>Kilamba</option><option>Aeroporto</option></select>
 <p>Para onde?</p>
 <select id="para" onchange="mudaPreco()"><option>Mutamba</option><option>Futungo</option><option>Benfica</option><option>Viana</option><option>Aeroporto</option><option>Kilamba</option></select>
-<div class="preco" id="preco">Preço: 2.500 Kz</div>
+<div class="preco" id="preco">Preço: 5.000 Kz</div>
 <button onclick="pedir()">PEDIR TÁXI AGORA</button>
 <p id="msg"></p>
 </div>
@@ -29,24 +29,24 @@ function mudaPreco(){
 var de=document.getElementById('de').value;
 var para=document.getElementById('para').value;
 var tabela={
-"Futungo-Benfica":"2.000 Kz","Benfica-Futungo":"2.000 Kz",
-"Futungo-Mutamba":"2.500 Kz","Mutamba-Futungo":"2.500 Kz",
+"Futungo-Benfica":"10.000 Kz","Benfica-Futungo":"10.000 Kz",
+"Futungo-Mutamba":"5.000 Kz","Mutamba-Futungo":"5.000 Kz",
 "Futungo-Viana":"5.000 Kz","Viana-Futungo":"5.000 Kz",
-"Futungo-Kilamba":"4.500 Kz","Kilamba-Futungo":"4.500 Kz",
-"Futungo-Aeroporto":"4.000 Kz","Aeroporto-Futungo":"4.000 Kz",
-"Benfica-Mutamba":"3.500 Kz","Mutamba-Benfica":"3.500 Kz",
-"Benfica-Viana":"6.000 Kz","Viana-Benfica":"6.000 Kz",
-"Benfica-Kilamba":"3.000 Kz","Kilamba-Benfica":"3.000 Kz",
-"Benfica-Aeroporto":"4.500 Kz","Aeroporto-Benfica":"4.500 Kz",
-"Mutamba-Viana":"5.500 Kz","Viana-Mutamba":"5.500 Kz",
+"Futungo-Kilamba":"5.000 Kz","Kilamba-Futungo":"5.000 Kz",
+"Futungo-Aeroporto":"5.000 Kz","Aeroporto-Futungo":"5.000 Kz",
+"Benfica-Mutamba":"10.000 Kz","Mutamba-Benfica":"10.000 Kz",
+"Benfica-Viana":"10.000 Kz","Viana-Benfica":"10.000 Kz",
+"Benfica-Kilamba":"10.000 Kz","Kilamba-Benfica":"10.000 Kz",
+"Benfica-Aeroporto":"10.000 Kz","Aeroporto-Benfica":"10.000 Kz",
+"Mutamba-Viana":"5.000 Kz","Viana-Mutamba":"5.000 Kz",
 "Mutamba-Kilamba":"5.000 Kz","Kilamba-Mutamba":"5.000 Kz",
-"Mutamba-Aeroporto":"3.000 Kz","Aeroporto-Mutamba":"3.000 Kz",
-"Viana-Kilamba":"6.500 Kz","Kilamba-Viana":"6.500 Kz",
-"Viana-Aeroporto":"6.000 Kz","Aeroporto-Viana":"6.000 Kz",
-"Kilamba-Aeroporto":"5.500 Kz","Aeroporto-Kilamba":"5.500 Kz"
+"Mutamba-Aeroporto":"5.000 Kz","Aeroporto-Mutamba":"5.000 Kz",
+"Viana-Kilamba":"5.000 Kz","Kilamba-Viana":"5.000 Kz",
+"Viana-Aeroporto":"5.000 Kz","Aeroporto-Viana":"5.000 Kz",
+"Kilamba-Aeroporto":"5.000 Kz","Aeroporto-Kilamba":"5.000 Kz"
 };
 var chave=de+"-"+para;
-var preco=tabela[chave]||"1.500 Kz";
+var preco=tabela[chave]||"5.000 Kz";
 document.getElementById('preco').innerHTML="Preço: "+preco;
 }
 function pedir(){document.getElementById('msg').innerHTML="✅ Motorista a caminho! Chega em 5 min."}
